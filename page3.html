@@ -10,35 +10,139 @@
 
         <title>Javascript</title>
     </head>
+
     <body>
         <ul id="ul_nav">
-
             <li><a style="background-color:pink"  id="li_a" href="index.html">Home</a></li>
             <li><a id="li_a" href="page1.html">Music</a></li>
             <li><a id="li_a" href="page2.html">Tables</a></li>
             <li><a id="li_a" href="page3.html">Javascript</a></li>
             <li><a id="li_a" href="page4.html">Geoposition</a></li>
             <li style="float:right"><a  id="li_a" style="background-color:pink" href="page5.html">About</a></li>
-          </ul>
-
-<div>
-          <form>
-            <input autocomplete="off" id="inputname" placeholder="name" type="text">
+        </ul>
+      <br>
+      <!--Hello form-->
+      <div>
+          <form id ="helloform">
+            <input autocomplete="off" id="inputname" placeholder="to say hello" type="text">
             <input type="submit" >
           </form>
+      </div>
+      <br>
 
-          <script>
+      <!--Goodbye form-->
+      <div>
+          <form id="goodbyeform">
+            <input autocomplete="off" id="inputbye" placeholder="to say goodbye" type="text">
+            <input type="submit" >
+          </form>
+      </div><br>
 
-    function greet()
-    {
-        let name = document.querySelector('#inputname').value;
-        alert('hello, ' + name);
-    }
+      <!-- Conversion form-->
+      <div>
+        <form id="morewordsform">
+          <input autocomplete="off" id="morewords" placeholder="enter more words" type="text">
+          <input type="submit" >
+        </form>
+    </div><br>
+      <!-- Conversion form - miles to feet-->
+      <div>
+        <form id="milesform">
+          <input autocomplete="off" id="mtf" placeholder="enter miles" type="number">
+          <input type="submit">
+        </form>
+      </div><br>
 
-            document.querySelector("form").addEventListener('submit', greet);
+      <div id="converted">
+        <h3> Conversion result</h3>
+        <p></p>
+      </div>
 
-          </script>
-
+        <!-- Conversion form - NM to KM-->
+        <div>
+          <form id="naut_milesform">
+            <input autocomplete="off" id="nm" placeholder="enter nautical miles" type="number">
+            <input type="submit">
+          </form>
         </div>
+
+        <div>
+          <p id="converted_nautmiles">
+
+          </p>
+        </div>
+      <script>
+
+      document.addEventListener('DOMContentLoaded', function() {
+
+      document.querySelector("#goodbyeform").addEventListener('submit', farewell);
+
+          function greet() {
+              let name = document.querySelector('#inputname').value;
+              alert('hello, ' + name);
+            }
+          
+          function farewell() {
+            let name = document.querySelector('#inputbye').value;
+            alert('farewell, ' + name);
+          }
+
+          function morewords() {
+            console.log('more than words!');
+          }
+
+          function convert_mtf() {
+            console.log('Function is called')
+            let original_m = document.querySelector('#mtf').value;
+            let converted_f = original_m * 5280;
+            alert('original miles = ' + original_m + ' | converted to feet = ' + converted_f);
+            // Create a p item for the converstion and add result to it
+            const p = document.createElement('p');
+            p.innerHTML = converted_f
+
+             // Add new element to our p
+            document.querySelector('#converted').append(p);
+            return false;
+          
+          }
+
+          document.querySelector("#helloform").addEventListener('submit', greet);
+          
+          document.querySelector("#goodbyeform").addEventListener('submit', farewell);
+
+          document.querySelector("#morewordsform").addEventListener('submit', morewords);
+
+          document.querySelector("#milesform").addEventListener('submit', convert_mtf);
+
+
+
+
+          // Listen for submission of form
+          document.querySelector('#naut_milesform').onsubmit = () => {
+  
+              // Find the miles the user just submitted
+
+              const naut_miles = document.querySelector('#nm').value;
+              let converted_nm = naut_miles * 1.852;
+
+              alert('original nautical miles = ' + naut_miles + ' | converted to KM = ' + converted_nm);
+
+              // Create a list item for the new task and add the task to it
+              const p = document.createElement('p');
+              p.innerHTML = naut_miles;
+
+              // Add new element to our unordered list:
+              document.querySelector('#converted_nautmiles').append(p);
+
+        
+              // Stop form from submitting
+              return false;
+              }
+
+
+
+      });
+      </script>
+
     </body>
 </html>
