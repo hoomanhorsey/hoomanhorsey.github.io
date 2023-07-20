@@ -16,125 +16,122 @@
             <li><a style="background-color:pink"  id="li_a" href="index.html">Home</a></li>
             <li><a id="li_a" href="page1.html">Music</a></li>
             <li><a id="li_a" href="page2.html">Tables</a></li>
-            <li><a id="li_a" href="page3.html">Javascript</a></li>
-            <li><a id="li_a" href="page4.html">Geoposition</a></li>
+            <li><a id="li_a" href="page3.html">Conversion</a></li>
+            <li><a id="li_a" href="page4.html">Colour change</a></li>
+            <li><a id="li_a" href="page5.html">Reference</a></li>
+            <li><a id="li_a" href="page6.html">Practice</a></li>
             <li style="float:right"><a  id="li_a" style="background-color:pink" href="page5.html">About</a></li>
         </ul>
       <br>
-      <!--Hello form-->
-      <div>
-          <form id ="helloform">
-            <input autocomplete="off" id="inputname" placeholder="to say hello" type="text">
-            <input type="submit" >
-          </form>
-      </div>
-      <br>
-
-      <!--Goodbye form-->
-      <div>
-          <form id="goodbyeform">
-            <input autocomplete="off" id="inputbye" placeholder="to say goodbye" type="text">
-            <input type="submit" >
-          </form>
-      </div><br>
-
-      <!-- Conversion form-->
-      <div>
-        <form id="morewordsform">
-          <input autocomplete="off" id="morewords" placeholder="enter more words" type="text">
-          <input type="submit" >
-        </form>
-    </div><br>
+    
       <!-- Conversion form - miles to feet-->
-      <div>
+      <div  class="form">
+        <h3>Miles to Feet</h3>
         <form id="milesform">
-          <input autocomplete="off" id="mtf" placeholder="enter miles" type="number">
+          <input autocomplete="off" id="mtf" placeholder="enter miles" type="float">
           <input type="submit">
         </form>
       </div><br>
 
-      <div id="converted">
-        <h3> Conversion result</h3>
+      <div class="result" id="converted_miles">
         <p></p>
       </div>
 
         <!-- Conversion form - NM to KM-->
-        <div>
+        <div  class="form">
+          <h3>Nautical Miles to Kilometers</h3>
           <form id="naut_milesform">
-            <input autocomplete="off" id="nm" placeholder="enter nautical miles" type="number">
+            <input autocomplete="off" id="nm" placeholder="enter nautical miles" type="float">
             <input type="submit">
           </form>
         </div>
 
-        <div>
+        <div class="result">
           <p id="converted_nautmiles">
+          </p>
+        </div><br>
 
+        <!-- Conversion form - Farenheit to Celcius-->
+
+        <div class="form">
+          <h3>Farenheit to Celcius</h3>
+          <form id="faren_form">
+            <input autocomplete="off" id="faren" placeholder="enter Farenheit" type="float">
+            <input type="submit">
+          </form>
+        </div>
+        <div class="result">
+          <p id="converted_faren">
           </p>
         </div>
+
       <script>
 
       document.addEventListener('DOMContentLoaded', function() {
 
-      document.querySelector("#goodbyeform").addEventListener('submit', farewell);
+        // Listen for form
+        document.querySelector('#milesform').onsubmit = () => {
 
-          function greet() {
-              let name = document.querySelector('#inputname').value;
-              alert('hello, ' + name);
-            }
-          
-          function farewell() {
-            let name = document.querySelector('#inputbye').value;
-            alert('farewell, ' + name);
-          }
-
-          function morewords() {
-            console.log('more than words!');
-          }
-
-          function convert_mtf() {
-            console.log('Function is called')
-            let original_m = document.querySelector('#mtf').value;
-            let converted_f = original_m * 5280;
-            alert('original miles = ' + original_m + ' | converted to feet = ' + converted_f);
-            // Create a p item for the converstion and add result to it
+            const original_m = document.querySelector('#mtf').value;
+            let converted = original_m * 5280;
+            let converted_f = converted.toFixed(2);
             const p = document.createElement('p');
-            p.innerHTML = converted_f
+              p.innerHTML = original_m + " miles = " + converted_f + " feet";
 
              // Add new element to our p
-            document.querySelector('#converted').append(p);
-            return false;
+               // Add new element to our unordered list:
+              document.querySelector('#converted_miles').innerHTML = "";
+              document.querySelector('#converted_miles').append(p);
+              return false;
+
           
           }
-
-          document.querySelector("#helloform").addEventListener('submit', greet);
-          
-          document.querySelector("#goodbyeform").addEventListener('submit', farewell);
-
-          document.querySelector("#morewordsform").addEventListener('submit', morewords);
-
-          document.querySelector("#milesform").addEventListener('submit', convert_mtf);
-
-
-
+        
 
           // Listen for submission of form
           document.querySelector('#naut_milesform').onsubmit = () => {
   
               // Find the miles the user just submitted
-
               const naut_miles = document.querySelector('#nm').value;
-              let converted_nm = naut_miles * 1.852;
-
-              alert('original nautical miles = ' + naut_miles + ' | converted to KM = ' + converted_nm);
-
+              let converted = naut_miles * 1.852;
+              let converted_nm = converted.toFixed(4)
+            
               // Create a list item for the new task and add the task to it
               const p = document.createElement('p');
               p.innerHTML = naut_miles;
+              p.innerHTML = naut_miles + " nautical miles = " + converted_nm + " kilometers"
+
 
               // Add new element to our unordered list:
+              document.querySelector('#converted_nautmiles').innerHTML = "";
               document.querySelector('#converted_nautmiles').append(p);
 
-        
+              // Stop form from submitting
+              return false;
+              }
+
+
+
+              // Farenheit to Celcius
+              // Listen for submission of form
+              document.querySelector('#faren_form').onsubmit = () => {
+              
+              // Find the miles the user just submitted
+
+              const faren = document.querySelector('#faren').value;
+              let conversion = (faren -32) * 5/9;
+              let converted_faren = conversion.toFixed(2);
+
+              
+              // Create a list item for the new task and add the task to it
+              const p = document.createElement('p');
+              p.innerHTML = faren + " degrees farenheit = " + converted_faren + " degrees celcius ";
+
+
+              // Add new element to our unordered list:
+              document.querySelector('#converted_faren').innerHTML = "";
+              document.querySelector('#converted_faren').append(p);
+
               // Stop form from submitting
               return false;
               }
