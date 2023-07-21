@@ -8,7 +8,7 @@
 
         <link href="java.js" rel="script">
 
-        <title>Javascript</title>
+        <title>Conversion</title>
     </head>
 
     <body>
@@ -26,80 +26,120 @@
     
       <!-- Conversion form - miles to feet-->
       <div  class="form">
-        <h3>Miles to Feet</h3>
+        <h3>Miles to Feet</h3><br>
         <form id="milesform">
-          <input autocomplete="off" id="mtf" placeholder="enter miles" type="float">
-          <input type="submit">
+          <input autocomplete="off" id="mtf" placeholder="enter miles" type="number">
+          <input id="miles_submit" type="submit">
         </form>
       </div><br>
-
+      <!-- Conversion result-->
       <div class="result" id="converted_miles">
         <p></p>
-      </div>
+      </div><br>
 
         <!-- Conversion form - NM to KM-->
         <div  class="form">
-          <h3>Nautical Miles to Kilometers</h3>
+          <h3>Nautical Miles to Kilometers</h3><br>
           <form id="naut_milesform">
-            <input autocomplete="off" id="nm" placeholder="enter nautical miles" type="float">
-            <input type="submit">
+            <input autocomplete="off" id="nm" placeholder="enter nautical miles" type="number">
+            <input id="nmiles_submit" type="submit">
           </form>
-        </div>
-
+        </div><br>
+      <!-- Conversion result-->
         <div class="result">
           <p id="converted_nautmiles">
           </p>
         </div><br>
 
         <!-- Conversion form - Farenheit to Celcius-->
-
         <div class="form">
-          <h3>Farenheit to Celcius</h3>
+          <h3>Farenheit to Celsius</h3><br>
           <form id="faren_form">
-            <input autocomplete="off" id="faren" placeholder="enter Farenheit" type="float">
-            <input type="submit">
+            <input autocomplete="off" id="faren" placeholder="enter Farenheit" type="number">
+            <input id="f_submit" type="submit">
           </form>
-        </div>
+        </div><br>
+        <!-- Conversion result-->
         <div class="result">
           <p id="converted_faren">
           </p>
         </div>
 
       <script>
-
       document.addEventListener('DOMContentLoaded', function() {
 
-        // Listen for form
+      // Miles to Feet
+      const nmiles_submit = document.querySelector('#nmiles_submit');
+      nmiles_submit.disabled = true;
+
+          // Listen for input to be typed into the input field
+          nm.onkeyup = () => {
+            if (nm.value.length > 0) {
+                nmiles_submit.disabled = false;
+            }
+            else {
+                nmiles_submit.disabled = true;
+            }
+        }
+
+        // Listen for submission of form
         document.querySelector('#milesform').onsubmit = () => {
 
+            // Get value from form
             const original_m = document.querySelector('#mtf').value;
-            let converted = original_m * 5280;
-            let converted_f = converted.toFixed(2);
-            const p = document.createElement('p');
-              p.innerHTML = original_m + " miles = " + converted_f + " feet";
+            // format value with commas
+            let original_m_comma = new Intl.NumberFormat('default', 
+              { maximumFractionDigits: 5 }).format(original_m);
 
-             // Add new element to our p
-               // Add new element to our unordered list:
+            // convert miles to feet
+            let converted = original_m * 5280;
+            // format feet to commas
+            converted_f = (new Intl.NumberFormat('en-US', 
+              { maximumFractionDigits: 5 }).format(converted));
+
+            // create element for display
+            const p = document.createElement('p');
+              p.innerHTML = original_m_comma + " miles = " + converted_f + " feet";
+
+             // Display new element 
               document.querySelector('#converted_miles').innerHTML = "";
               document.querySelector('#converted_miles').append(p);
               return false;
-
-          
           }
-        
+                
+        // Nautical Miles to KM
+        const miles_submit = document.querySelector('#miles_submit');
+              miles_submit.disabled = true;
 
+                  // Listen for input to be typed into the input field
+                  mtf.onkeyup = () => {
+                    if (mtf.value.length > 0) {
+                        miles_submit.disabled = false;
+                    }
+                    else {
+                        miles_submit.disabled = true;
+                    }
+                }
           // Listen for submission of form
           document.querySelector('#naut_milesform').onsubmit = () => {
   
               // Find the miles the user just submitted
               const naut_miles = document.querySelector('#nm').value;
+               // format value with commas
+              let naut_miles_comma = new Intl.NumberFormat('default', 
+                { maximumFractionDigits: 5 }).format(naut_miles);
+
+              // convert nm to km
               let converted = naut_miles * 1.852;
-              let converted_nm = converted.toFixed(4)
+
+              // format km to commas
+              let converted_nm = new Intl.NumberFormat('default', 
+                { maximumFractionDigits: 5 }).format(converted);
             
               // Create a list item for the new task and add the task to it
               const p = document.createElement('p');
               p.innerHTML = naut_miles;
-              p.innerHTML = naut_miles + " nautical miles = " + converted_nm + " kilometers"
+              p.innerHTML = naut_miles_comma + " nautical miles = " + converted_nm + " kilometers"
 
 
               // Add new element to our unordered list:
@@ -111,21 +151,39 @@
               }
 
 
-
               // Farenheit to Celcius
+              const f_submit = document.querySelector('#f_submit');
+              f_submit.disabled = true;
+
+                  // Listen for input to be typed into the input field
+                  faren.onkeyup = () => {
+                    if (faren.value.length > 0) {
+                        f_submit.disabled = false;
+                    }
+                    else {
+                        f_submit.disabled = true;
+                    }
+                }
               // Listen for submission of form
               document.querySelector('#faren_form').onsubmit = () => {
               
-              // Find the miles the user just submitted
-
+              // Get value from form
               const faren = document.querySelector('#faren').value;
+              // format value with commas
+              let faren_comma = new Intl.NumberFormat('default', 
+              { maximumFractionDigits: 5 }).format(faren);
+              
+              // make conversion
               let conversion = (faren -32) * 5/9;
-              let converted_faren = conversion.toFixed(2);
+
+              // format celsius to comma
+              converted_faren = (new Intl.NumberFormat('en-US', 
+              { maximumFractionDigits: 5 }).format(conversion));
 
               
               // Create a list item for the new task and add the task to it
               const p = document.createElement('p');
-              p.innerHTML = faren + " degrees farenheit = " + converted_faren + " degrees celcius ";
+              p.innerHTML = faren_comma + " degrees farenheit = " + converted_faren + " degrees celcius ";
 
 
               // Add new element to our unordered list:
