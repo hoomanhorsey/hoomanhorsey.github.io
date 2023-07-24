@@ -34,21 +34,23 @@
           <h3>Step 1 - Sleep in prior 24 hours</h3><br>
 
           <select name="sleep_select_24" id="sleep_24_option">
-          <option value="12"> Less than 2 hours - 12 points</option>
-          <option value=8> 3 hours - 8 points </option>
+          <option value="2"> Less than 2 hours - 12 points</option>
+          <option value=3> 3 hours - 8 points </option>
           <option value=4> 4 hours - 4 points </option>
-          <option value=0> 5 hours or more - 0 points</option>  
+          <option value=5> 5 hours or more - 0 points</option>  
         </select>  
         <br><br>
         <h3>Step 2 - Sleep in prior 48 hours</h3><br>
         <select name="sleep_select_48" id="sleep_48_option">
           <option value=8> Less than 8 hours - 8 points</option>
-          <option value=6> 9 hours - 6 points </option>
-          <option value=4> 10 hours - 4 points </option>
-          <option value=2> 11 hours - 2 points</option>  
-          <option value=0> 12 hours or more - 0 points</option>  
+          <option value=9> 9 hours - 6 points </option>
+          <option value=10> 10 hours - 4 points </option>
+          <option value=11> 11 hours - 2 points</option>  
+          <option value=12> 12 hours or more - 0 points</option>  
+        </select><br><br>  
 
-        </select>
+          <h3>Step 3 - Hours awake since last sleep</h3><br>
+          <input autocomplete="off" id="hours_since" placeholder="hours awake" type="number">
         <br><br> 
         <input type="submit" value="Submit">
                 
@@ -68,19 +70,64 @@
         // Listen for submission of form
         document.querySelector('#sleep_form').onsubmit = () => {
             console.log("form is submitted");
-            // Get value from form
+
+            // get value of hours slept in 24
             const sleep24_string = (document.querySelector('#sleep_24_option').value);
             const sleep24 = parseInt(sleep24_string);
                 console.log(sleep24);
-            const sleep48_string = parseInt(document.querySelector('#sleep_48_option').value);
+            // get value of hours slept in 48
+                const sleep48_string = parseInt(document.querySelector('#sleep_48_option').value);
             const sleep48 = parseInt(sleep48_string);
-            
+
+            // hours since last sleep
+            const hours_since= (document.querySelector('#hours_since').value);
+            const hours = parseInt(hours_since);
+
             console.log(sleep48);
-            const result = sleep24 + sleep48;
+
+            // calculate points
+
+            // calculate points of 24
+
+            if (sleep24 === 2) {
+              points24 = 12;
+            } else if (sleep24 === 3) {
+              points24 = 8; 
+            } else if (sleep24 === 4) {
+              points24 = 4;
+            } else {
+              points24 = 0;
+            };
+
+            // calculate points of 48
+            if (sleep48 === 8) {
+              points48 = 8;
+            } else if (sleep48 === 9) {
+              points48 = 6; 
+            } else if (sleep48 === 10) {
+              points48 = 4;
+            } else if (sleep48 === 11) {
+              points48 = 2;
+            } else {
+              points48 = 0;
+            };
+            // calculate points of hours since
+            step3_hours = hours - sleep48;
+            console.log(step3_hours);
+
+            // calculate hours
+
+            if (step3_hours > 0) {
+              result = points24 + points48 + step3_hours;
+            } else {
+              result = points24 + points48;
+            };
+
             console.log(typeof result, result);
             
             let text_result = "YOLO";
 
+            // Calculating points score
             if (result <= 5){
               console.log('If Statement Working. Number is ',  result)
               text_result = "Self-monitor";
