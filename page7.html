@@ -69,21 +69,18 @@
 
         // Listen for submission of form
         document.querySelector('#sleep_form').onsubmit = () => {
-            console.log("form is submitted");
 
             // get value of hours slept in 24
             const sleep24_string = (document.querySelector('#sleep_24_option').value);
             const sleep24 = parseInt(sleep24_string);
-                console.log(sleep24);
+
             // get value of hours slept in 48
                 const sleep48_string = parseInt(document.querySelector('#sleep_48_option').value);
             const sleep48 = parseInt(sleep48_string);
 
             // hours since last sleep
             const hours_since= (document.querySelector('#hours_since').value);
-            const hours = parseInt(hours_since);
-
-            console.log(sleep48);
+            const hours_since_int = parseInt(hours_since);
 
             // calculate points
 
@@ -112,37 +109,36 @@
               points48 = 0;
             };
             // calculate points of hours since
-            step3_hours = hours - sleep48;
-            console.log(step3_hours);
+            step3_hours = hours_since_int - sleep48;
+
+            // resetting hours points.
+            if (step3_hours < 0) {
+              step3_hours = 0;
+            };
 
             // calculate hours
 
-            if (step3_hours > 0) {
-              result = points24 + points48 + step3_hours;
-            } else {
-              result = points24 + points48;
-            };
-
-            console.log(typeof result, result);
-            
-            let text_result = "YOLO";
+           
+            result = points24 + points48 + step3_hours;
+                      
 
             // Calculating points score
             if (result <= 5){
-              console.log('If Statement Working. Number is ',  result)
               text_result = "Self-monitor";
               }    else if (result <= 10 && result >= 6) {
                 text_result = "Notify SMOPS / Peer Monitoring";
               } else {
                 text_result = "Do not commence work until fit for duty";
               };
-              console.log(text_result);
               
-
             // create element for display
             const p = document.createElement('p');
-            p.innerHTML = "Total of " + result + " points - " + text_result;
-          console.log(p.innerHTML);
+            p.innerHTML = "<strong>" + text_result + "</strong><br><br> Total of <strong>" + result + " </strong> points " + 
+              "<br><br> Summary: <br><strong>" + 
+              sleep24 + " </strong> hours sleep in prior 24 hours, which gives " + points24 + " points <br> <strong>" +
+              sleep48 + " </strong> hours sleep in prior 48 hours, which gives " + points48 + " points <br> <strong>" +
+              hours_since_int + " </strong> hours awake greater than the  " +sleep48 + " hours sleep in the prior 48 hours, which gives " + step3_hours + " points";
+
              // Display new element 
             document.querySelector('#result').innerHTML = "";
             document.querySelector('#result').append(p);
