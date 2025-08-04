@@ -1,7 +1,13 @@
 /*DOCUMENT ALL */
 
+/* DEFAULT MOBILE FIRST SETTINGS */
+
 body {
-    background-color: #d1f7f4
+  background-color: #d1f7f4;
+  /* font-family: "Courier New", Courier, monospace; */
+  font-family: "Comic Neue";
+  padding: 0;
+  margin: 0;
 }
 
 .button {
@@ -19,81 +25,88 @@ body {
 
 /*Intro Page*/
 .buttonintro {
-background-color: #9afefa;
-border: none;
-color: black;
-padding: 20px 34px;
-text-align: center;
-text-decoration: none;
-display: inline-block;
-font-size: 20px;
-margin: 4px 2px;
-cursor: pointer;
+  background-color: #9afefa;
+  border: none;
+  color: black;
+  padding: 20px 34px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 20px;
+  margin: 4px 2px;
+  cursor: pointer;
 }
 
 .navheader {
-background-color: #febffe;
-border: none;
-color: black;
-padding: 20px 34px;
-text-align: center;
-text-decoration: none;
-display: inline-block;
-font-size: 20px;
-margin: 4px 2px;
-cursor: pointer;
-  }
+  background-color: #febffe;
+  border: none;
+  color: black;
+  padding: 20px 34px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 20px;
+  margin: 4px 2px;
+  cursor: pointer;
+}
 
 /*Page */
 
-.header  {
-text-align: center;
-background-color: #d1f7f4;
+.header {
+  text-align: center;
+  background-color: #d1f7f4;
 }
 
-.image  {
+.image {
   width: 100%;
   height: 100%;
   background: no-repeat center;
   background-size: 250px;
 }
 
-
-
-
 /*Nav Table */
 
 #ul_nav {
-    background-color: #9afefa;
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
+  background-color: #9afefa;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#li_a {
+  float: left;
+  display: block;
+  background-color: #9afefa;
+  color: black;
+  font-size: 20px;
+  text-align: center;
+  padding: 20px 16px;
+  text-decoration: none;
+}
+
+#li_a:hover {
+  background-color: #f9caf1;
+}
+
+/* Conversion */
+
+.form {
+  text-align: center;
+}
+
+.result {
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  body {
+    background-color: green;
   }
+}
 
-  #li_a {
-
-    float: left;
-    display: block;
-    background-color: #9afefa;
-    color: black;
-    font-size: 20px;
-    text-align: center;
-    padding: 20px 16px;
-    text-decoration: none;
+@media (min-width: 1000px) {
+  body {
+    background-color: orange;
   }
-
-  #li_a:hover {
-    background-color: #f9caf1;
-  }
-
-
-  /* Conversion */
-
-  .form {
-    text-align: center;
-  }
-
-  .result {
-    text-align: center;
-  }
+}
